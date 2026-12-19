@@ -222,5 +222,60 @@ button.textContent = "Generate image";
 }
 });
 </script>
-</body>
+</body><section id="video-editor" style="padding:30px 20px;max-width:850px;margin:30px auto;background:#151515;color:white;border-radius:16px;">
+  <h2>🎬 Taylor Tank AI Video Editor</h2>
+  <p>Upload a video and customize your preview.</p>
+
+  <input type="file" id="ttVideoFile" accept="video/*">
+
+  <div style="position:relative;margin-top:20px;background:#000;">
+    <video id="ttVideo" controls playsinline style="width:100%;max-height:450px;"></video>
+    <div id="ttVideoTitle" style="position:absolute;top:15px;left:0;width:100%;text-align:center;font-size:25px;font-weight:bold;color:white;text-shadow:2px 2px 5px black;pointer-events:none;"></div>
+  </div>
+
+  <p>Video title</p>
+  <input id="ttTitleInput" type="text" placeholder="Enter your video title" style="width:100%;padding:12px;">
+
+  <p>Playback speed</p>
+  <select id="ttSpeed" style="padding:10px;">
+    <option value="0.5">0.5x</option>
+    <option value="1" selected>1x Normal</option>
+    <option value="1.5">1.5x</option>
+    <option value="2">2x</option>
+  </select>
+
+  <p id="ttVideoStatus">Choose a video to begin editing.</p>
+</section>
+
+<script>
+(function () {
+  const fileInput = document.getElementById("ttVideoFile");
+  const video = document.getElementById("ttVideo");
+  const titleInput = document.getElementById("ttTitleInput");
+  const titleDisplay = document.getElementById("ttVideoTitle");
+  const speed = document.getElementById("ttSpeed");
+  const status = document.getElementById("ttVideoStatus");
+
+  let videoUrl = null;
+
+  fileInput.addEventListener("change", function () {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    if (videoUrl) URL.revokeObjectURL(videoUrl);
+
+    videoUrl = URL.createObjectURL(file);
+    video.src = videoUrl;
+    status.textContent = "Video loaded. You can preview and customize it.";
+  });
+
+  titleInput.addEventListener("input", function () {
+    titleDisplay.textContent = titleInput.value;
+  });
+
+  speed.addEventListener("change", function () {
+    video.playbackRate = Number(speed.value);
+  });
+})();
+</script>
 </html>
